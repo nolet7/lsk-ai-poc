@@ -1,5 +1,13 @@
 # LSK Enterprise AI Enablement — Commercial AI POC
 
+## Release evidence
+
+Review the [runtime source](https://github.com/nolet7/lsk-ai-poc/tree/main) and [validation entry point](https://github.com/nolet7/lsk-ai-poc/blob/main/.github/workflows/business-integration.yml).
+
+The gateway contract, architecture, and sales suites passed 18 local tests. The fixture-based workflow covers authorization and pending proposals.
+
+Verify real delegated tenant identity and durable proposal storage. Run a provider-backed evaluation and demonstrate identity denial, audit completeness, monitored rollback, and recovery before connecting enterprise data.
+
 **Architecture v2 update:** Enterprise API boundaries, ACL-first synthetic retrieval, optional real Bedrock Converse inference, and idempotent pending proposals are now on `main`. [Architecture decisions](docs/ARCHITECTURE_V2.md) · [Operator walkthrough](docs/COMMERCIAL_AI_WALKTHROUGH.md) · [Release gates](docs/RELEASE_GATES.md) · [Kubernetes reference](deploy/k8s/README.md).
 
 Use `POST /v1/platform/ask` for approved read-only business evidence or model-grounded explanations. Set `use_model=false` for deterministic retrieval-only results; real inference requires `BEDROCK_MODEL_ID` and AWS permissions. `POST /v1/platform/proposals` requires explicit POC opt-in and an `Idempotency-Key`; it creates a pending synthetic proposal **without any ERP write or approval**. Legacy proposal writes/reviewer headers are disabled. All non-POC stages fail closed until enterprise identity is implemented.
